@@ -2,19 +2,44 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <title>Nhạc SoundCloud</title>
+  <title>SoundCloud Control</title>
+  <style>
+    body { font-family: Arial; text-align: center; }
+    iframe { width: 0; height: 0; border: 0; } /* Ẩn giao diện gốc */
+    button { margin: 5px; padding: 10px 20px; }
+  </style>
 </head>
 <body>
-  <h2>Nghe nhạc SoundCloud</h2>
 
-  <iframe
-    width="100%"
-    height="166"
-    scrolling="no"
-    frameborder="no"
-    allow="autoplay"
-    src="https://w.soundcloud.com/player/?url=https://soundcloud.com/long-c-d-ng/la-ng-full-ep-shiki">
-  </iframe>
+<h3>Điều khiển nhạc</h3>
+
+<button onclick="play()">Play</button>
+<button onclick="pause()">Pause</button>
+<button onclick="back()">-5s</button>
+<button onclick="forward()">+5s</button>
+
+<iframe
+  id="sc-player"
+  allow="autoplay"
+  src="https://w.soundcloud.com/player/?url=https://soundcloud.com/long-c-d-ng/la-ng-full-ep-shiki">
+</iframe>
+
+<script src="https://w.soundcloud.com/player/api.js"></script>
+<script>
+  const iframe = document.getElementById('sc-player');
+  const player = SC.Widget(iframe);
+
+  function play() { player.play(); }
+  function pause() { player.pause(); }
+
+  function forward() {
+    player.getPosition(p => player.seekTo(p + 5000));
+  }
+
+  function back() {
+    player.getPosition(p => player.seekTo(Math.max(0, p - 5000)));
+  }
+</script>
 
 </body>
 </html>
